@@ -46,12 +46,13 @@ test("several servers' tools render under the one heading", async () => {
 			} as never,
 			{} as never,
 		);
-		expect(rendered).toContain("## mcp");
-		// Both tools, one heading: no per-server sections.
-		expect(rendered).toContain("acme/echo");
-		expect(rendered).toContain("beta/ping");
-		expect(rendered).not.toContain("## acme");
-		expect(rendered).not.toContain("## beta");
+		expect(rendered).toContain("- mcp: "); // pi-durable 1.9.0: a namespace is one line, not a heading
+		// Both tools under that one namespace, named by the identifier a
+		// script calls them by: no per-server entries.
+		expect(rendered).toContain("acme_echo");
+		expect(rendered).toContain("beta_ping");
+		expect(rendered).not.toContain("- acme: ");
+		expect(rendered).not.toContain("- beta: ");
 	} finally {
 		await wiring.close();
 	}
@@ -72,7 +73,7 @@ test("the namespace lists with no tools yet, so the section is stable", async ()
 			} as never,
 			{} as never,
 		);
-		expect(rendered).toContain("## mcp");
+		expect(rendered).toContain("- mcp: "); // pi-durable 1.9.0: a namespace is one line, not a heading
 	} finally {
 		await wiring.close();
 	}

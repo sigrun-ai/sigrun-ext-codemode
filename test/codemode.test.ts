@@ -167,10 +167,10 @@ test("MCP tools group under the one static mcp namespace", async () => {
 				},
 			} as never, {} as never);
 			// One heading, and both servers' tools under it.
-			expect(rendered).toContain("## mcp");
-			expect(rendered).toContain("acme/echo");
-			expect(rendered).toContain("beta/ping");
-			expect(rendered).not.toContain("## acme");
+			expect(rendered).toContain("- mcp: "); // pi-durable 1.9.0: a namespace is one line, not a heading
+			expect(rendered).toContain("acme_echo");
+			expect(rendered).toContain("beta_ping");
+			expect(rendered).not.toContain("- acme: ");
 		} finally {
 			await closeOpened(opened);
 		}
